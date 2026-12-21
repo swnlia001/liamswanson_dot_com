@@ -2,8 +2,8 @@
   --bg: #1e293b;
   --ivory: #f5f1e3;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --cycle: 8.5s;   /* one copy: draw 3s + hold 0.5s + erase 3s + hidden 2s */
-  --offset: 4.25s; /* start of next sweep = 3.5s + 25% of the 3s erase */
+  --dna-front: #eaf2ff; /* near-white: parts of the helix facing the viewer */
+  --dna-back: #3b82f6;  /* blue: parts turned away */
 }
 
 * {
@@ -21,7 +21,7 @@ body {
   background-color: var(--bg);
   color: var(--ivory);
   font-family: var(--font);
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 /* Circuit background on a fixed layer that always matches the screen
@@ -41,68 +41,40 @@ body::before {
   }
 }
 
+/* Exactly one screen tall, with "coming soon" on the vertical centre:
+   the title sits at the bottom of the top row and the helix at the top
+   of the bottom row, so the gaps either side of the text stay equal.
+   Everything lands in the empty middle band of the circuit background. */
 main {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(1rem, 5vw, 1.75rem);
-  padding: 2rem 16px;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  row-gap: clamp(0.5rem, min(3vw, 2.5vh), 1.5rem);
+  padding: 0 16px;
   text-align: center;
 }
 
+main h1 {
+  align-self: end;
+}
+
+main .dna {
+  align-self: start;
+}
+
+/* Font sizes follow the smaller of width and height so short
+   landscape screens still fit everything. */
 h1 {
-  font-size: clamp(1.1rem, 6vw, 2.75rem);
+  font-size: clamp(1.1rem, min(6vw, 5.5vh), 2.75rem);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.15;
 }
 
-/* ECG row: trace | text | trace, wiped left to right like a monitor sweep */
-/* Full screen width, breaking out of main's side padding */
-.ecg-stack {
-  display: grid;
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
-}
-
-/* Equal side columns keep the text at the exact screen centre;
-   the traces fill the rest and are cropped at the screen edges. */
-.ecg-row {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: clamp(0.4rem, 2.5vw, 1rem);
-  animation: sweep var(--cycle) linear infinite backwards;
-}
-
-/* Next sweep starts once the erase wipe has cleared 25% of the previous one */
-.ecg-row-next {
-  animation-delay: var(--offset);
-}
-
-/* Height scales with the screen; "slice" keeps the beat shape and shows more beats */
-.ecg {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  height: clamp(18px, 6vw, 40px);
-}
-
-.ecg path {
-  fill: none;
-  stroke: var(--ivory);
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
 .soon {
-  font-size: clamp(0.7rem, 3.4vw, 1.35rem);
+  font-size: clamp(0.7rem, min(3.4vw, 3vh), 1.35rem);
   font-weight: 300;
   letter-spacing: 0.15em;
   text-transform: lowercase;
@@ -110,21 +82,10 @@ h1 {
   opacity: 0.8;
 }
 
-/* Per copy: draw in 3s, hold 0.5s, erase 3s, hidden 2s (8.5s total).
-   Draw and erase run at the same speed, so a constant gap trails the trace. */
-@keyframes sweep {
-  0%      { clip-path: inset(-25% 100% -25% 0); }
-  35.29%  { clip-path: inset(-25% 0 -25% 0); }
-  41.18%  { clip-path: inset(-25% 0 -25% 0); }
-  76.47%  { clip-path: inset(-25% 0 -25% 100%); }
-  100%    { clip-path: inset(-25% 0 -25% 100%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ecg-row {
-    animation: none;
-  }
-  .ecg-row-next {
-    display: none;
-  }
+/* Horizontal helix, drawn by js/main.js, sitting in the same clear band. */
+.dna {
+  display: block;
+  flex: none;
+  width: min(45vw, 28rem);
+  height: clamp(28px, min(12vw, 8vh), 80px);
 }
