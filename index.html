@@ -3,18 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Liam David Swanson, PhD</title>
-  <meta name="description" content="Liam David Swanson, PhD. Health, technology and cardiovascular science. Coming soon.">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/main.js" defer></script>
+  <title>Liam Swanson, PhD</title>
+  <meta name="description" content="Liam Swanson, PhD. Healthcare and technology.">
+  <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+  <header>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><span></span></button>
+    <nav class="menu" id="menu" popover aria-label="Main">
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/community/">Community</a></li>
+        <li><a href="/skills/">Skills</a></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
   <main>
-    <h1>Liam David Swanson, PhD</h1>
-    <p class="soon">coming soon...</p>
-    <canvas class="dna" aria-hidden="true"></canvas>
+    <div class="masthead">
+      <h1>Liam Swanson, <span>PhD</span></h1>
+      <img class="portrait" src="/images/avatar.svg" width="200" height="200" alt="Placeholder for a portrait of Liam Swanson">
+    </div>
+    <p class="bio">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
   </main>
 </body>
 </html>

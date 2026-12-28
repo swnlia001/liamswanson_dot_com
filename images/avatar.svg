@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Placeholder portrait: replace with a square photo. -->
+  <rect width="200" height="200" fill="#33465f"/>
+  <g fill="#b9c3cf">
+    <circle cx="100" cy="80" r="35"/>
+    <path d="M30 200 C30 154 60 130 100 130 S170 154 170 200 Z"/>
+  </g>
+</svg>
