@@ -9,13 +9,17 @@
   <meta name="description" content="Liam Swanson, PhD. Healthcare and technology.">
   <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="banner">
+    <div class="masthead">
+      <img class="portrait" src="/images/avatar.svg" width="200" height="200" alt="Placeholder for a portrait of Liam Swanson">
+      <h1 class="name">Liam Swanson, <span>PhD</span></h1>
+    </div>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><span></span></button>
     <nav class="menu" id="menu" popover aria-label="Main">
       <ul>
-        <li><a href="/about/">About</a></li>
         <li><a href="/experience/">Experience</a></li>
         <li><a href="/community/">Community</a></li>
         <li><a href="/skills/">Skills</a></li>
@@ -26,11 +30,18 @@
     </nav>
   </header>
   <main>
-    <div class="masthead">
-      <h1>Liam Swanson, <span>PhD</span></h1>
-      <img class="portrait" src="/images/avatar.svg" width="200" height="200" alt="Placeholder for a portrait of Liam Swanson">
-    </div>
+    <p class="statement">Lorem ipsum dolor sit amet, consectetur elit.</p>
     <p class="bio">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <!-- Placeholder addresses: replace with profile links before going live. -->
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/">ORCID</a></li>
+    </ul>
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</p>
+    </section>
   </main>
 </body>
 </html>

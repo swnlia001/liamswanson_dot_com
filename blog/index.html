@@ -9,14 +9,17 @@
   <meta name="description" content="Blog: Liam Swanson, PhD. Coming soon.">
   <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="home" href="/">Liam Swanson, PhD</a>
+  <header class="banner">
+    <a class="masthead" href="/">
+      <img class="portrait" src="/images/avatar.svg" width="200" height="200" alt="">
+      <span class="name">Liam Swanson, <span>PhD</span></span>
+    </a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><span></span></button>
     <nav class="menu" id="menu" popover aria-label="Main">
       <ul>
-        <li><a href="/about/">About</a></li>
         <li><a href="/experience/">Experience</a></li>
         <li><a href="/community/">Community</a></li>
         <li><a href="/skills/">Skills</a></li>
@@ -27,7 +30,7 @@
     </nav>
   </header>
   <main>
-    <h1>Blog</h1>
+    <h1 class="title">Blog</h1>
     <p class="soon">Coming soon</p>
   </main>
 </body>
