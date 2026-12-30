@@ -13,7 +13,13 @@
 }
 
 :root {
-  --bg: #1b2a41; /* also the open-node fill in images/circuit*.svg */
+  /* Page */
+  --page: #f5f1e3; /* also the open-node fill in images/circuit*.svg */
+  --ink: #1b2a41;  /* statement, headings, links */
+  --text: #45566b; /* body text */
+
+  /* Banner, menu and footer */
+  --bar: #1b2a41;
   --panel: #24354f;
   --line: rgb(185 195 207 / 0.22);
   --rule: rgb(185 195 207 / 0.4);
@@ -32,6 +38,7 @@
   --photo-gap: 1rem;
   --name: clamp(1.125rem, 10vw - 0.875rem, 1.5625rem);
   --banner: calc(var(--photo) + 2rem + 1px);
+  --footer: 4.5rem;
 }
 
 @media (min-width: 40rem) {
@@ -55,40 +62,47 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--banner) + 1rem);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--banner);
 }
 
 body {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
   padding-top: var(--banner);
-  background-color: var(--bg);
-  color: var(--grey);
+  background-color: var(--page);
+  color: var(--text);
   font-family: var(--sans);
   font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
   line-height: 1.6;
 }
 
-/* Circuit background. Colours and opacity live in the SVG files.
-   Phones and tablets: a low strip at the very end of the page, so text
-   never scrolls over it. */
-body::before {
+/* Circuit background, in the lower right corner of a section. Colours and
+   opacity live in the SVG files. Phones and tablets get a low strip below
+   the text; wide screens have room for the taller version beside it (see
+   --column, which is narrow enough to stay clear of the lines). */
+.circuit {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 11rem;
+}
+
+.circuit::before {
   content: "";
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0;
   z-index: -1;
-  height: 8.25rem;
   background: url("../images/circuit-portrait.svg") right bottom / min(100%, 30rem) auto no-repeat;
 }
 
-/* Wide screens: fixed in the bottom right corner, beside the text column
-   (see --column, which is narrow enough to stay clear of it). */
 @media (min-width: 64rem) {
-  body::before {
-    position: fixed;
-    height: auto;
-    inset: 0;
+  .circuit {
+    padding-bottom: 6rem;
+  }
+
+  .circuit::before {
     background-image: url("../images/circuit.svg");
     background-size: auto min(70vh, 48vw);
   }
@@ -100,8 +114,13 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--white);
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
+}
+
+.banner :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--white);
 }
 
 /* ---------- Banner ---------- */
@@ -116,7 +135,8 @@ a {
   height: var(--banner);
   padding: 0 var(--gutter);
   border-bottom: 1px solid var(--rule);
-  background: var(--bg);
+  background: var(--bar);
+  color: var(--grey);
 }
 
 .masthead {
@@ -336,21 +356,31 @@ body:has(.menu:popover-open) .burger span::after { transform: rotate(-45deg); }
 
 main {
   --column: 46rem;
-  max-width: calc(var(--column) + 2 * var(--gutter));
-  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) 11rem; /* room for the circuit strip */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (min-width: 64rem) {
   main {
     --column: min(46rem, 58vw);
-    padding-bottom: 6rem;
   }
+}
+
+.section {
+  flex: 1;
+  padding-top: clamp(2.5rem, 8vh, 5rem);
+  padding-inline: var(--gutter);
+}
+
+.section > * {
+  max-width: var(--column);
 }
 
 .title,
 h2,
 .statement {
-  color: var(--white);
+  color: var(--ink);
   font-family: var(--serif);
   font-weight: 300;
 }
@@ -366,21 +396,155 @@ h2 {
   line-height: 1.25;
 }
 
+.soon {
+  margin-top: 0.5rem;
+  font-size: 1.25em;
+}
+
+/* Landing page, first section: exactly fills the screen below the banner.
+   Text sizes follow both the width and height of the screen, and the
+   picture takes whatever space is left. If the text needs more room, the
+   section grows. */
+.intro {
+  flex: none;
+  display: grid;
+  grid-template:
+    "text heart" minmax(0, 1fr)
+    "more more" auto / minmax(0, 1.77fr) minmax(0, 1fr);
+  gap: 0 3rem;
+  min-height: calc(100vh - var(--banner));
+  min-height: calc(100svh - var(--banner));
+  padding: clamp(1rem, 4vh, 3rem) var(--gutter) 0;
+}
+
+.intro-text {
+  grid-area: text;
+  align-self: center;
+  max-width: 46rem;
+  overflow-wrap: break-word;
+}
+
 .statement {
-  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  font-size: clamp(1.5rem, min(1.2rem + 1.8vw, 6.5vh), 3rem);
   line-height: 1.25;
   text-wrap: balance;
 }
 
 .bio {
-  margin-top: 1.5rem;
+  margin-top: clamp(0.75rem, 2.5vh, 1.5rem);
+  font-size: clamp(1rem, min(0.9rem + 0.45vw, 3.6vh), 1.375rem);
+}
+
+/* The picture sits in a box that takes no part in sizing the row, so it
+   shrinks to fit instead of pushing the section past the screen. */
+.heart {
+  grid-area: heart;
+  position: relative;
+  min-height: 9rem;
+}
+
+.heart img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.more {
+  grid-area: more;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin: clamp(0.25rem, 1.5vh, 1rem) 0;
+  padding: 0 1rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+/* Down arrow */
+.more::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: translate 0.2s;
+}
+
+.more:hover::after {
+  translate: 0 3px;
+}
+
+/* Narrow or upright screens: the picture goes beneath the text. */
+@media (orientation: portrait), (max-width: 34.99rem) {
+  .intro {
+    grid-template:
+      "text" auto
+      "heart" minmax(9rem, 1fr)
+      "more" auto / minmax(0, 1fr);
+    row-gap: clamp(0.75rem, 2.5vh, 2rem);
+  }
+
+  .statement {
+    font-size: clamp(1.5rem, min(7vw, 4.2vh), 3rem);
+  }
+
+  .bio {
+    font-size: clamp(1rem, min(4.4vw, 2.2vh), 1.375rem);
+  }
+
+  .more {
+    margin-top: 0;
+  }
+}
+
+/* Small phones held sideways: tighter, so it all still fits. */
+@media (min-width: 35rem) and (max-height: 22rem) and (orientation: landscape) {
+  .intro {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    padding-top: 0.75rem;
+  }
+
+  .bio {
+    line-height: 1.5;
+  }
+
+  .more {
+    margin: 0;
+  }
+}
+
+/* Also a full screen, so the About link always brings its heading to the top. */
+.about {
+  min-height: calc(100vh - var(--banner) - var(--footer));
+  min-height: calc(100svh - var(--banner) - var(--footer));
+}
+
+.about p {
+  margin-top: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  min-height: var(--footer);
+  padding: 0 var(--gutter);
+  background: var(--bar);
 }
 
 .links {
   display: flex;
   gap: 2rem;
-  margin-top: 0.75rem;
   list-style: none;
+  font-size: 1.0625rem;
 }
 
 .links a {
@@ -398,22 +562,11 @@ h2 {
   text-decoration-color: var(--white);
 }
 
-.about {
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--rule);
-}
-
-.about p {
-  margin-top: 1rem;
-}
-
-.soon {
-  margin-top: 0.5rem;
-  font-size: 1.25em;
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
     transition: none !important;
   }
