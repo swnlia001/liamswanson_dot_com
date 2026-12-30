@@ -1,0 +1,28 @@
+# Checks the repeated parts of the pages, and the News updater, after every push.
+name: Checks
+
+on: push
+
+permissions: {} # the site is public, so no key is needed to read it
+
+jobs:
+  check:
+    name: Pages and News updater
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Get the site
+        run: |
+          git init --quiet
+          git fetch --quiet --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet FETCH_HEAD
+
+      - name: Compare the pages
+        run: python3 tools/check_pages.py
+
+      - name: Test the News updater
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --only-binary=:all: --require-hashes -r tools/news/requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" tools/news/test_update.py

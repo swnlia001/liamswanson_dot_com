@@ -4,8 +4,9 @@
     update.py --remove 12
 
 An entry is a GitHub issue made with .github/ISSUE_TEMPLATE/linkedin-post.yml.
-Posts are kept in news/posts.json, photos in news/photos/, and the
-tiles are written into news/index.html. Run by .github/workflows/news.yml.
+Every post is kept in news/posts.json, with its photo in news/photos/, and the
+newest are written into news/index.html. Run by .github/workflows/news.yml and
+tested by test_update.py.
 """
 
 import argparse
@@ -51,6 +52,10 @@ def read_fields(body):
     if fenced:
         values[0] = fenced[2]
     return dict(zip(LABELS, values))
+
+
+def looks_like_form(body):
+    return any(f"### {label}" in (body or "") for label in LABELS[:2])
 
 
 def tidy(text):
@@ -241,15 +246,15 @@ def write_page(posts):
 
 
 def save(posts):
-    """Keeps the newest posts and drops photos that are no longer used."""
-    posts = sorted(posts, key=lambda post: (post["date"], post["entry"]), reverse=True)[:SHOWN]
+    """Keeps every post, shows the newest, and drops photos no longer used."""
+    posts = sorted(posts, key=lambda post: (post["date"], post["entry"]), reverse=True)
     (NEWS / "posts.json").write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_page(posts)
+    write_page(posts[:SHOWN])
     used = {post["photo"]["file"] for post in posts if post["photo"]}
     for path in (NEWS / "photos").glob("*.webp"):
         if path.name not in used:
             path.unlink()
-    return posts
+    return posts[:SHOWN]
 
 
 def main():
@@ -274,16 +279,21 @@ def main():
         return
     try:
         post = read_post(entry)
+        if post is None:
+            known = any(other["entry"] == entry["number"] for other in posts)
+            if not known and not looks_like_form(entry["body"]):
+                return  # an ordinary issue
+            raise Problem("I couldn't read this entry, because the form's headings have changed. They should be, "
+                          "in this order: " + ", ".join(f"“### {label}”" for label in LABELS) + ".")
     except Problem as problem:
         reply = f"{problem}\n\nThe News page hasn't changed. Edit this entry to fix it, and I'll try again."
     else:
-        if post is None:
-            return  # an ordinary issue
         shown = save([other for other in posts if other["entry"] != post["entry"]] + [post])
         if post in shown:
             reply = "Done. The tile should appear on [your News page](https://liamswanson.com/news/) within a few minutes."
         else:
-            reply = f"This post is older than the {SHOWN} on [your News page](https://liamswanson.com/news/), so it isn't shown."
+            reply = (f"This post is older than the {SHOWN} on [your News page](https://liamswanson.com/news/), so it isn't shown. "
+                     "It will appear if a newer one is removed.")
     if args.reply:
         args.reply.write_text(reply + "\n", encoding="utf-8")
 

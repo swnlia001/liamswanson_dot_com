@@ -278,7 +278,7 @@ body:has(.menu:popover-open) .burger span::after { transform: rotate(-45deg); }
   }
 
   /* Rows are a comfortable tap height, a little lower on phones held
-     sideways so all six fit. The rest of the screen is left empty. */
+     sideways so they all fit. The rest of the screen is left empty. */
   .menu li {
     position: relative;
   }
