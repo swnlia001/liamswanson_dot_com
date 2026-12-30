@@ -435,6 +435,18 @@ h2 {
   font-size: clamp(1rem, min(0.9rem + 0.45vw, 3.6vh), 1.375rem);
 }
 
+/* An image, because Windows has no flag emojis. Stays beside its word. */
+.flagged {
+  white-space: nowrap;
+}
+
+.flagged img {
+  display: inline-block;
+  width: auto;
+  height: 0.8em;
+  vertical-align: -0.06em;
+}
+
 /* The picture sits in a box that takes no part in sizing the row, so it
    shrinks to fit instead of pushing the section past the screen. */
 .heart {
@@ -542,6 +554,14 @@ h2 {
   }
 }
 
+/* Very small phones: tighter, so it all still fits. */
+@media (max-width: 22rem) and (max-height: 38rem) {
+  .bio {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+}
+
 /* Small phones held sideways: tighter, so it all still fits. */
 @media (min-width: 35rem) and (max-height: 22rem) and (orientation: landscape) {
   .intro {
@@ -551,7 +571,8 @@ h2 {
   }
 
   .bio {
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    line-height: 1.4;
   }
 
   .more {
