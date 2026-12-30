@@ -6,10 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Experience | Liam Swanson, PhD</title>
-  <meta name="description" content="Experience: Liam Swanson, PhD. Coming soon.">
+  <meta name="description" content="Liam Swanson’s work and education: computational modelling for heart devices and congenital heart disease.">
   <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/tiles.css">
   <script src="/js/main.js" defer></script>
+  <script src="/js/tiles.js" type="module"></script>
 </head>
 <body>
   <header class="banner">
@@ -29,9 +31,121 @@
       </ul>
     </nav>
   </header>
-  <main class="section circuit">
+  <main class="glass">
     <h1 class="title">Experience</h1>
-    <p class="soon">Coming soon</p>
+    <p class="lead">More than seven years of using computer models to understand hearts, and the devices that repair them.</p>
+    <div class="carousel" id="work">
+      <ul class="tiles" tabindex="0" aria-label="Work">
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2025 – present</p>
+            <h2>Computational Modelling and Simulation Engineer</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Adsilico, UK</p>
+            <p class="summary">I build computer models that put new medical devices through their paces before they reach a patient. The results support clients’ regulatory applications and help shape early design decisions. I also lead the shared Python code base behind our large batches of simulations.</p>
+            <ul class="tags">
+              <li>In silico studies</li>
+              <li>Finite element analysis</li>
+              <li>LS-DYNA</li>
+              <li>Python</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2020 – 2025</p>
+            <h2>PhD Researcher</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">University College London and Great Ormond Street Hospital</p>
+            <p class="summary">I studied how the shape and motion of the heart affect its function in people born with heart disease, and designed and simulated a new pulmonary valve device that can be implanted without open-heart surgery. The work brought me together with clinicians at five children’s hospitals in the UK, North America and South Africa.</p>
+            <ul class="tags">
+              <li>Congenital heart disease</li>
+              <li>Shape modelling</li>
+              <li>Device design</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2023</p>
+            <h2>Visiting Researcher</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Children’s Hospital Colorado, USA</p>
+            <p class="summary">I created a deformable model of how the heart’s outflow tract and pulmonary arteries move with each beat. Working beside the cardiology team, I saw how decisions are made in patient planning meetings and the catheter lab.</p>
+            <ul class="tags">
+              <li>Cardiac motion</li>
+              <li>Clinical collaboration</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2022</p>
+            <h2>Volunteer Researcher</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Children’s HeartLink</p>
+            <p class="summary">I interviewed cardiovascular device manufacturers to understand how they see Sub-Saharan Africa, where the need for devices is high and the capacity to provide them is low.</p>
+            <ul class="tags">
+              <li>Global health</li>
+              <li>Interviews</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2020</p>
+            <h2>R&amp;D Software Developer, Intern</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Stryker, formerly 1000shapes</p>
+            <p class="summary">I built a library of 3D aorta models, and the software that prepares them automatically for statistical shape modelling.</p>
+            <ul class="tags">
+              <li>3D surface processing</li>
+              <li>Automation</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <h2 class="heading">Education</h2>
+    <div class="index" id="education">
+      <ul class="tiles">
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2020 – 2025</p>
+            <h3>PhD, Biomedical Engineering</h3>
+          </div>
+          <div class="tile-body">
+            <p class="where">University College London</p>
+            <p class="summary">Funded by the British Heart Foundation, with a FirstRand Laurie Dippenaar Scholarship, a UCL Overseas Research Scholarship and the Bogue Fellowship.</p>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2018 – 2019</p>
+            <h3>MSc, Mechanical Engineering</h3>
+          </div>
+          <div class="tile-body">
+            <p class="where">University of Cape Town</p>
+            <p class="summary">First class, on a South African National Research Foundation Innovation Scholarship.</p>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">2014 – 2017</p>
+            <h3>BSc, Mechanical Engineering</h3>
+          </div>
+          <div class="tile-body">
+            <p class="where">University of Cape Town</p>
+            <p class="summary">First class. On the Dean’s Merit List throughout, with a Golden Key merit award.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
   </main>
   <footer class="footer">
     <!-- Placeholder addresses: replace with profile links before going live. -->

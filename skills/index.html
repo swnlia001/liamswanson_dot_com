@@ -6,10 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Skills | Liam Swanson, PhD</title>
-  <meta name="description" content="Skills: Liam Swanson, PhD. Coming soon.">
+  <meta name="description" content="Simulation, shape modelling, medical imaging, programming and design skills of Liam Swanson, PhD.">
   <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/tiles.css">
   <script src="/js/main.js" defer></script>
+  <script src="/js/tiles.js" type="module"></script>
 </head>
 <body>
   <header class="banner">
@@ -29,9 +31,118 @@
       </ul>
     </nav>
   </header>
-  <main class="section circuit">
+  <main class="glass">
     <h1 class="title">Skills</h1>
-    <p class="soon">Coming soon</p>
+    <p class="lead">The tools I use to turn a clinical question into an engineering answer.</p>
+    <div class="index" id="skills">
+      <ul class="tiles">
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">Predict</p>
+            <h2>Simulation</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Computational fluid dynamics and finite element analysis</p>
+            <p class="summary">I model how blood flows and how tissue and devices bend, stretch and interact, for a single patient or a whole cohort.</p>
+            <ul class="tags">
+              <li>ANSYS</li>
+              <li>LS-DYNA</li>
+              <li>Abaqus</li>
+              <li>OpenFOAM</li>
+              <li>SimVascular</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">Compare</p>
+            <h2>Statistical Shape Modelling</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Finding patterns in anatomy</p>
+            <p class="summary">No two hearts are the same shape. I use statistics to describe how anatomy varies between patients, and what that means for function.</p>
+            <ul class="tags">
+              <li>Deformetrica</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">See</p>
+            <h2>Medical Imaging</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">From scan to 3D model</p>
+            <p class="summary">I turn medical scans into accurate 3D anatomy, using both traditional segmentation and deep learning.</p>
+            <ul class="tags">
+              <li>Materialise Mimics</li>
+              <li>3D Slicer</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">Build</p>
+            <h2>Programming</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Pipelines others can rely on</p>
+            <p class="summary">I write reusable, documented code that takes a study from raw data to results, and I have taught more than 60 researchers to program.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>R</li>
+              <li>MATLAB</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">Design</p>
+            <h2>3D Design</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">From idea to geometry</p>
+            <p class="summary">I design devices and complex geometry in CAD, ready for simulation.</p>
+            <ul class="tags">
+              <li>Rhinoceros</li>
+              <li>Grasshopper</li>
+              <li>SolidWorks</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">Explain</p>
+            <h2>Visual Communication</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">Making the science clear</p>
+            <p class="summary">I use design, photo and video tools to prepare scientific and project material.</p>
+            <ul class="tags">
+              <li>Illustrator</li>
+              <li>Photoshop</li>
+              <li>Lightroom</li>
+              <li>Premiere Pro</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tile">
+          <div class="tile-head">
+            <p class="when">Speak</p>
+            <h2>Languages</h2>
+          </div>
+          <div class="tile-body">
+            <p class="where">English, Afrikaans and Spanish</p>
+            <p class="summary">Fluent in English, conversational in Afrikaans, with basic Spanish.</p>
+            <ul class="tags">
+              <li>English</li>
+              <li>Afrikaans</li>
+              <li>Spanish</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
   </main>
   <footer class="footer">
     <!-- Placeholder addresses: replace with profile links before going live. -->
