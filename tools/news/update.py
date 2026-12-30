@@ -1,11 +1,11 @@
-"""Adds, changes or removes a tile on the Gallery page.
+"""Adds, changes or removes a tile on the News page.
 
     update.py --entry entry.json --owner 1234 --reply reply.md
     update.py --remove 12
 
 An entry is a GitHub issue made with .github/ISSUE_TEMPLATE/linkedin-post.yml.
-Posts are kept in gallery/posts.json, photos in gallery/photos/, and the
-tiles are written into gallery/index.html. Run by .github/workflows/gallery.yml.
+Posts are kept in news/posts.json, photos in news/photos/, and the
+tiles are written into news/index.html. Run by .github/workflows/news.yml.
 """
 
 import argparse
@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 
 from PIL import Image, ImageCms, ImageOps
 
-GALLERY = Path(__file__).resolve().parents[2] / "gallery"
+NEWS = Path(__file__).resolve().parents[2] / "news"
 SHOWN = 8
 LABELS = ["Post text", "Link to the post", "Photo", "Photo description", "Title", "Date"]
 UPLOAD = re.compile(r"https://github\.com/user-attachments/assets/[0-9a-f-]{36}(?![\w-])")
@@ -136,7 +136,7 @@ def save_photo(number, field, alt):
     if not link:
         raise Problem("I couldn't find the photo. Please drag it into the Photo box and wait for the upload to finish.")
     name = f"{number}-{hashlib.sha256(link[0].encode()).hexdigest()[:8]}.webp"
-    path = GALLERY / "photos" / name
+    path = NEWS / "photos" / name
     if not path.exists():
         data = download(link[0])
         try:
@@ -192,7 +192,7 @@ def tile(post):
         alt = photo["alt"] or f"Photo from the post “{post['title']}”"
         lines += [
             '          <div class="photo">',
-            f'            <img src="/gallery/photos/{photo["file"]}" width="{photo["width"]}" height="{photo["height"]}" alt="{e(alt)}" loading="lazy">',
+            f'            <img src="/news/photos/{photo["file"]}" width="{photo["width"]}" height="{photo["height"]}" alt="{e(alt)}" loading="lazy">',
             '          </div>',
         ]
     lines += [
@@ -216,8 +216,8 @@ def write_page(posts):
     if posts:
         main = [
             '  <main class="glass">',
-            '    <h1 class="title">Gallery</h1>',
-            '    <p class="lead">Moments from my work, first shared on LinkedIn.</p>',
+            '    <h1 class="title">News</h1>',
+            '    <p class="lead">Updates from my work, first shared on LinkedIn.</p>',
             '    <div class="carousel" id="posts">',
             '      <ul class="tiles" tabindex="0" aria-label="LinkedIn posts">',
             *(line for post in posts for line in tile(post)),
@@ -227,26 +227,26 @@ def write_page(posts):
         ]
     else:
         main = [
-            '  <main class="section circuit">',
-            '    <h1 class="title">Gallery</h1>',
+            '  <main class="glass">',
+            '    <h1 class="title">News</h1>',
             '    <p class="soon">Coming soon</p>',
             '  </main>',
         ]
-    page = GALLERY / "index.html"
+    page = NEWS / "index.html"
     old = page.read_text(encoding="utf-8")
     new, count = re.subn(r"  <main.*</main>", lambda _: "\n".join(main), old, flags=re.S)
     if count != 1:
-        raise SystemExit("gallery/index.html has no <main> to fill in")
+        raise SystemExit("news/index.html has no <main> to fill in")
     page.write_text(new, encoding="utf-8")
 
 
 def save(posts):
     """Keeps the newest posts and drops photos that are no longer used."""
     posts = sorted(posts, key=lambda post: (post["date"], post["entry"]), reverse=True)[:SHOWN]
-    (GALLERY / "posts.json").write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (NEWS / "posts.json").write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_page(posts)
     used = {post["photo"]["file"] for post in posts if post["photo"]}
-    for path in (GALLERY / "photos").glob("*.webp"):
+    for path in (NEWS / "photos").glob("*.webp"):
         if path.name not in used:
             path.unlink()
     return posts
@@ -263,7 +263,7 @@ def main():
     if args.entry and not args.owner:
         parser.error("--entry needs --owner")
 
-    posts = json.loads((GALLERY / "posts.json").read_text(encoding="utf-8"))
+    posts = json.loads((NEWS / "posts.json").read_text(encoding="utf-8"))
     if args.remove is not None:
         save([post for post in posts if post["entry"] != args.remove])
         return
@@ -275,15 +275,15 @@ def main():
     try:
         post = read_post(entry)
     except Problem as problem:
-        reply = f"{problem}\n\nThe Gallery hasn't changed. Edit this entry to fix it, and I'll try again."
+        reply = f"{problem}\n\nThe News page hasn't changed. Edit this entry to fix it, and I'll try again."
     else:
         if post is None:
             return  # an ordinary issue
         shown = save([other for other in posts if other["entry"] != post["entry"]] + [post])
         if post in shown:
-            reply = "Done. The tile should appear on [your Gallery](https://liamswanson.com/gallery/) within a few minutes."
+            reply = "Done. The tile should appear on [your News page](https://liamswanson.com/news/) within a few minutes."
         else:
-            reply = f"This post is older than the {SHOWN} on [your Gallery](https://liamswanson.com/gallery/), so it isn't shown."
+            reply = f"This post is older than the {SHOWN} on [your News page](https://liamswanson.com/news/), so it isn't shown."
     if args.reply:
         args.reply.write_text(reply + "\n", encoding="utf-8")
 

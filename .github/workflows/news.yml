@@ -1,6 +1,6 @@
-# Updates the Gallery page when the site's owner adds, edits or deletes an
+# Updates the News page when the site's owner adds, edits or deletes an
 # entry made with .github/ISSUE_TEMPLATE/linkedin-post.yml.
-name: Update the Gallery
+name: Update the News page
 
 on:
   issues:
@@ -36,7 +36,7 @@ jobs:
       - name: Install Pillow
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet --only-binary=:all: --require-hashes -r tools/gallery/requirements.txt
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --only-binary=:all: --require-hashes -r tools/news/requirements.txt
 
       # Works from the entry as it is now, and starts again from the latest
       # page if something else was saved meanwhile.
@@ -49,14 +49,14 @@ jobs:
             git fetch --quiet origin "$BRANCH"
             git reset --quiet --hard FETCH_HEAD
             if [ "$ACTION" = deleted ]; then
-              "$RUNNER_TEMP/venv/bin/python" tools/gallery/update.py --remove "$NUMBER"
+              "$RUNNER_TEMP/venv/bin/python" tools/news/update.py --remove "$NUMBER"
             else
               gh api "repos/$REPO/issues/$NUMBER" > "$RUNNER_TEMP/entry.json"
-              "$RUNNER_TEMP/venv/bin/python" tools/gallery/update.py --entry "$RUNNER_TEMP/entry.json" --owner "$OWNER" --reply "$RUNNER_TEMP/reply.md"
+              "$RUNNER_TEMP/venv/bin/python" tools/news/update.py --entry "$RUNNER_TEMP/entry.json" --owner "$OWNER" --reply "$RUNNER_TEMP/reply.md"
             fi
-            git add --all gallery
+            git add --all news
             if git diff --cached --quiet; then exit 0; fi
-            git commit --quiet --message "Update the Gallery (entry #$NUMBER)"
+            git commit --quiet --message "Update the News page (entry #$NUMBER)"
             if git push --quiet origin "HEAD:$BRANCH"; then
               echo "saved=true" >> "$GITHUB_OUTPUT"
               exit 0

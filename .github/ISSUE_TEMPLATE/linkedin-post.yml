@@ -1,12 +1,12 @@
-name: Add a LinkedIn post to the Gallery
-description: Adds a tile to liamswanson.com/gallery. Only works for the site's owner.
-title: "Gallery post"
+name: Add a LinkedIn post to the News page
+description: Adds a tile to liamswanson.com/news. Only works for the site's owner.
+title: "News post"
 body:
   - type: markdown
     attributes:
       value: |
         Everything entered here is public. Edit this entry later to change the tile, or delete it to remove the tile.
-  # tools/gallery/update.py relies on these labels and their order.
+  # tools/news/update.py relies on these labels and their order.
   - type: textarea
     id: text
     attributes:
