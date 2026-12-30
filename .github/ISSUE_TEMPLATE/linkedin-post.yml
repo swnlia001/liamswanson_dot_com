@@ -1,0 +1,46 @@
+name: Add a LinkedIn post to the Gallery
+description: Adds a tile to liamswanson.com/gallery. Only works for the site's owner.
+title: "Gallery post"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything entered here is public. Edit this entry later to change the tile, or delete it to remove the tile.
+  # tools/gallery/update.py relies on these labels and their order.
+  - type: textarea
+    id: text
+    attributes:
+      label: Post text
+      description: Paste the text from LinkedIn. The tile shows the opening lines.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the post
+      description: On LinkedIn, open the post's "…" menu and choose "Copy link to post".
+      placeholder: https://www.linkedin.com/posts/…
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Optional. Drag a photo in, or tap to choose one, and wait for the upload to finish. The original is public, so remove its location and other hidden details first.
+  - type: input
+    id: alt
+    attributes:
+      label: Photo description
+      description: Optional. Say what the photo shows, for people who can't see it.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Optional. Otherwise the first sentence is used.
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: Optional. Otherwise today is used.
+      placeholder: 14 March 2026

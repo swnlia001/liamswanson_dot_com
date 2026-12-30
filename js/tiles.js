@@ -27,7 +27,7 @@ function carousel(root) {
   const back = element("button", { type: "button", className: "step back", ariaLabel: "Previous" });
   const forward = element("button", { type: "button", className: "step", ariaLabel: "Next" });
   const dots = tiles.map((tile) => element("button", { type: "button", ariaLabel: titleOf(tile) }));
-  root.append(element("div", { className: "controls" }, back, element("div", { className: "dots" }, ...dots), forward));
+  if (tiles.length > 1) root.append(element("div", { className: "controls" }, back, element("div", { className: "dots" }, ...dots), forward));
 
   const offCentre = (tile) => {
     const a = tile.getBoundingClientRect(), b = track.getBoundingClientRect();

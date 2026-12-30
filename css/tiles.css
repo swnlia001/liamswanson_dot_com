@@ -1,5 +1,5 @@
 /* Glass tiles, shown as a carousel or an index. Used by the Experience,
-   Community, Skills and Publications pages with js/tiles.js. Without the
+   Community, Skills, Publications and Gallery pages with js/tiles.js. Without the
    script the carousel still scrolls and the index lists every tile. */
 
 .glass {
@@ -143,6 +143,44 @@
   text-underline-offset: 0.3em;
 }
 
+/* A photo framed by the glass: above the text, or beside it when there is
+   room. The picture fills its frame without affecting the tile's height. */
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin: 0.625rem 0.625rem 0;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: rgb(27 42 65 / 0.08);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+@media (min-width: 40rem) {
+  .has-photo {
+    --pad: 1.75rem;
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .has-photo .photo {
+    grid-row: 1 / 3;
+    aspect-ratio: auto;
+    margin: 0.75rem 0 0.75rem 0.75rem;
+  }
+
+  .has-photo h2 {
+    font-size: clamp(1.4375rem, 1.1rem + 0.8vw, 1.75rem);
+  }
+}
+
 /* ---------- Carousel ---------- */
 
 .carousel {
@@ -193,6 +231,13 @@
   .carousel .summary {
     font-size: 1rem;
     line-height: 1.45;
+  }
+
+  .has-photo .summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
   }
 
   .carousel .tags {
@@ -301,15 +346,13 @@
   display: none;
 }
 
-/* Until the script is ready, show only the first tile, in its final place,
-   so the page does not jump. Without scripts every tile is listed. */
-@media (scripting: enabled) {
+/* Until the script is ready, show the tiles as they will be, so the page
+   does not jump. Without scripts every tile is listed in full. */
+@media (scripting: enabled) and (min-width: 56rem) {
   .index:not(.is-live) .tile + .tile {
     display: none;
   }
-}
 
-@media (scripting: enabled) and (min-width: 56rem) {
   .index:not(.is-live) .tiles {
     width: calc((100% - 2.5rem) * 1.55 / 2.55);
     min-height: 24rem;
@@ -396,14 +439,6 @@
     font-size: min(1.3125rem, 8vw);
   }
 
-  .index.is-live .tile-head {
-    padding: 1rem min(3.25rem, 15vw) 1rem var(--pad); /* room for the arrow */
-  }
-
-  .index.is-live .tile-body {
-    padding-top: 0;
-  }
-
   .index.is-live .tile:not(.is-current) .tile-body {
     display: none;
   }
@@ -449,6 +484,20 @@
 
   .toggle[aria-expanded="true"]::after {
     transform: translateY(0.3rem) rotate(225deg);
+  }
+}
+
+@media (scripting: enabled) and (max-width: 55.99rem) {
+  .index .tile-head {
+    padding: 1rem min(3.25rem, 15vw) 1rem var(--pad); /* room for the arrow */
+  }
+
+  .index .tile-body {
+    padding-top: 0;
+  }
+
+  .index:not(.is-live) .tile + .tile .tile-body {
+    display: none;
   }
 }
 
