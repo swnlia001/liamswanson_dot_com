@@ -443,12 +443,51 @@ h2 {
   min-height: 9rem;
 }
 
-.heart img {
+.heart > * {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.heart img {
   object-fit: contain;
+}
+
+/* The rotating model has taken over (see js/heart.js). */
+.heart.is-live img {
+  opacity: 0;
+}
+
+/* Covers the heart: click or tap to pause. A small symbol appears when
+   pointed at, focused or paused. */
+.heart-toggle {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.heart-toggle::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 0.75rem;
+  height: 0.875rem;
+  background: linear-gradient(90deg, var(--text) 35%, transparent 35% 65%, var(--text) 65%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.heart-toggle.is-paused::after {
+  background: var(--text);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.heart-toggle:hover::after,
+.heart-toggle:focus-visible::after,
+.heart-toggle.is-paused::after {
+  opacity: 1;
 }
 
 .more {
@@ -567,7 +606,9 @@ h2 {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  ::before,
+  ::after {
     transition: none !important;
   }
 }
