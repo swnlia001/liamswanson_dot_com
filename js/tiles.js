@@ -18,6 +18,25 @@ function setCurrent(items, index) {
   });
 }
 
+// Text too long for its tile scrolls: say when there is more, and let the
+// keyboard reach it.
+function scrollable(text, label) {
+  const update = () => {
+    const hidden = text.scrollHeight - text.clientHeight;
+    text.classList.toggle("has-more", hidden - text.scrollTop > 2);
+    if (hidden > 2) {
+      text.tabIndex = 0;
+      text.role = "group";
+      text.ariaLabel = label;
+    } else {
+      for (const name of ["tabindex", "role", "aria-label"]) text.removeAttribute(name);
+    }
+  };
+  text.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(text);
+  document.fonts.ready.then(update);
+}
+
 function carousel(root) {
   const track = root.querySelector(".tiles");
   const tiles = [...track.children];
@@ -72,6 +91,7 @@ function carousel(root) {
     track.addEventListener(type, () => { target = null; }, { passive: true });
   }
   new ResizeObserver(() => go(current, "instant")).observe(track);
+  tiles.forEach((tile) => scrollable(tile.querySelector(".summary"), titleOf(tile)));
 
   mark(0);
   root.classList.add("is-live");
